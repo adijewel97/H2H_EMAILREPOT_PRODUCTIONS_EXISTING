@@ -1,0 +1,5 @@
+SELECT   
+         COUNT (*) lembar,SUM (pptrptag+pptrpbk) rptag,tglbayar tanggal
+    FROM :usr.vqarc_qak_rekap
+   WHERE tglbayar BETWEEN :tg1 AND :tg2
+GROUP BY tglbayar

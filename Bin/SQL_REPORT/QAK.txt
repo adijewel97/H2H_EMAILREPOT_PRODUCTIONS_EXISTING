@@ -1,0 +1,29 @@
+select substr(unitup,1,2) DIST,suspect STATUS,tgltrans,count(*) LEMBAR,sum(rptag+rpbk) TOTAL_TAGIHAN 
+from usrjatim.h2h 
+where tgltrans between  :tg1 and :tg2
+and suspect in (0,2,4)
+group by substr(unitup,1,2),tgltrans,suspect
+union all
+select substr(unitup,1,2) DIST,suspect STATUS,tgltrans,count(*) LEMBAR,sum(rptag+rpbk) TOTAL_TAGIHAN 
+from usrdki.h2h 
+where tgltrans between  :tg1 and :tg2
+and suspect in (0,2,4)
+group by substr(unitup,1,2),tgltrans,suspect
+union all
+select substr(unitup,1,2) DIST,suspect STATUS,tgltrans,count(*) LEMBAR,sum(rptag+rpbk) TOTAL_TAGIHAN 
+from usrjateng.h2h 
+where tgltrans between  :tg1 and :tg2
+and suspect in (0,2,4)
+group by substr(unitup,1,2),tgltrans,suspect
+union all
+select substr(unitup,1,2) DIST,suspect STATUS,tgltrans,count(*) LEMBAR,sum(rptag+rpbk) TOTAL_TAGIHAN 
+from usrbali.h2h 
+where tgltrans between  :tg1 and :tg2
+and suspect in (0,2,4)
+group by substr(unitup,1,2),tgltrans,suspect
+union all
+select substr(unitup,1,2) DIST,suspect STATUS,tgltrans,count(*) LEMBAR,sum(rptag+rpbk) TOTAL_TAGIHAN 
+from usrkaltim.h2h 
+where tgltrans between  :tg1 and :tg2
+and suspect in (0,2,4)
+group by substr(unitup,1,2),tgltrans,suspect

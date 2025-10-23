@@ -1,0 +1,11 @@
+select TO_CHAR(count(decode(suspect,0,'QA1',3,'QA1',NULL)),'999g999g999g999') LEMBAR,
+TO_CHAR(sum(rptag+rpbk),'999g999g999g999') TOTAL_TAGIHAN,
+TO_CHAR(count(decode(suspect,4,'QAB',NULL)),'999g999g999g999') LEMBAR_QAB,
+TO_CHAR(sum(decode(suspect,4,(rptag+rpbk),0)),'999g999g999g999') TOTAL_TAGIHAN_QAB,
+TO_CHAR(count(decode(suspect,0,'QAK',NULL)),'999g999g999g999') LEMBAR_QAK,
+TO_CHAR(sum(decode(suspect,0,(rptag+rpbk),NULL)),'999g999g999g999') TOTAL_TAGIHAN_QAK,
+tgltrans
+from :usr.h2h
+where tgltrans between  :tg1 and :tg2
+group by tgltrans
+order by tgltrans

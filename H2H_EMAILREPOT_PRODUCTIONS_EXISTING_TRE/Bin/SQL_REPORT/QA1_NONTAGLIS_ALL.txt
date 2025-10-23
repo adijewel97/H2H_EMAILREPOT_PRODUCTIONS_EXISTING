@@ -1,0 +1,131 @@
+select 'A',substr(unitup,1,2) DIST, 
+'TRANSAKSI_NONTAGLIS_JATENG' STATUS, 
+tgltrans, 
+TO_CHAR(count(*),'999g999g999g999') LEMBAR, 
+TO_CHAR(sum(rptag),'999g999g999g999') TOTAL_TAGIHAN from usrJATENG.transaksi_nontaglis
+where tgltrans between  :tg1 and :tg2
+and suspect='0'
+group by substr(unitup,1,2), tgltrans
+
+UNION ALL
+
+select 'B',substr(unitup,1,2) DIST, 
+'TRANSAKSI_NONTAGLIS_BALI' STATUS, 
+tgltrans, 
+TO_CHAR(count(*),'999g999g999g999') LEMBAR, 
+TO_CHAR(sum(rptag),'999g999g999g999') TOTAL_TAGIHAN from usrBALI.transaksi_nontaglis
+where tgltrans between  :tg1 and :tg2
+and suspect='0'
+group by substr(unitup,1,2), tgltrans
+
+UNION ALL
+
+select 'C',substr(unitup,1,2) DIST, 
+'TRANSAKSI_NONTAGLIS_JABAR' STATUS, 
+tgltrans, 
+TO_CHAR(count(*),'999g999g999g999') LEMBAR, 
+TO_CHAR(sum(rptag),'999g999g999g999') TOTAL_TAGIHAN from usrJABAR.transaksi_nontaglis
+where tgltrans between  :tg1 and :tg2
+and suspect='0'
+group by substr(unitup,1,2), tgltrans
+
+UNION ALL
+
+select 'D',substr(unitup,1,2) DIST, 
+'TRANSAKSI_NONTAGLIS_DKI' STATUS, 
+tgltrans, 
+TO_CHAR(count(*),'999g999g999g999') LEMBAR, 
+TO_CHAR(sum(rptag),'999g999g999g999') TOTAL_TAGIHAN from usrDKI.transaksi_nontaglis
+where tgltrans between  :tg1 and :tg2
+and suspect='0'
+group by substr(unitup,1,2), tgltrans
+
+UNION ALL
+
+select 'E',substr(unitup,1,2) DIST, 
+'TRANSAKSI_NONTAGLIS_JATIM' STATUS, 
+tgltrans, 
+TO_CHAR(count(*),'999g999g999g999') LEMBAR, 
+TO_CHAR(sum(rptag),'999g999g999g999') TOTAL_TAGIHAN from usrJATIM.transaksi_nontaglis
+where tgltrans between  :tg1 and :tg2
+and suspect='0'
+group by substr(unitup,1,2), tgltrans
+
+UNION ALL
+
+select 'F',substr(unitup,1,2) DIST, 
+'TRANSAKSI_NONTAGLIS_SUMUT' STATUS, 
+tgltrans, 
+TO_CHAR(count(*),'999g999g999g999') LEMBAR, 
+TO_CHAR(sum(rptag),'999g999g999g999') TOTAL_TAGIHAN from usrSUMUT.transaksi_nontaglis
+where tgltrans between  :tg1 and :tg2
+and suspect='0'
+group by substr(unitup,1,2), tgltrans
+
+UNION ALL
+
+select 'G',substr(unitup,1,2) DIST, 
+'TRANSAKSI_NONTAGLIS_LAMPUNG' STATUS, 
+tgltrans, 
+TO_CHAR(count(*),'999g999g999g999') LEMBAR, 
+TO_CHAR(sum(rptag),'999g999g999g999') TOTAL_TAGIHAN from usrLAMPUNG.transaksi_nontaglis
+where tgltrans between  :tg1 and :tg2
+and suspect='0'
+group by substr(unitup,1,2), tgltrans
+
+UNION ALL
+
+select 'H',substr(unitup,1,2) DIST, 
+'TRANSAKSI_NONTAGLIS_SULUT' STATUS, 
+tgltrans, 
+TO_CHAR(count(*),'999g999g999g999') LEMBAR, 
+TO_CHAR(sum(rptag),'999g999g999g999') TOTAL_TAGIHAN from usrSULUT.transaksi_nontaglis
+where tgltrans between  :tg1 and :tg2
+and suspect='0'
+group by substr(unitup,1,2), tgltrans
+
+UNION ALL
+
+select 'I',substr(unitup,1,2) DIST, 
+'TRANSAKSI_NONTAGLIS_SUMBAR' STATUS, 
+tgltrans, 
+TO_CHAR(count(*),'999g999g999g999') LEMBAR, 
+TO_CHAR(sum(rptag),'999g999g999g999') TOTAL_TAGIHAN from usrSUMBAR.transaksi_nontaglis
+where tgltrans between  :tg1 and :tg2
+and suspect='0'
+group by substr(unitup,1,2), tgltrans
+
+UNION ALL
+
+select 'J',substr(unitup,1,2) DIST, 
+'TRANSAKSI_NONTAGLIS_KEPRI' STATUS, 
+tgltrans, 
+TO_CHAR(count(*),'999g999g999g999') LEMBAR, 
+TO_CHAR(sum(rptag),'999g999g999g999') TOTAL_TAGIHAN from usrkepri.transaksi_nontaglis
+where tgltrans between  :tg1 and :tg2
+and suspect='0'
+group by substr(unitup,1,2), tgltrans
+
+UNION ALL
+
+select 'K',substr(unitup,1,2) DIST, 
+'TRANSAKSI_NONTAGLIS_S2JB' STATUS, 
+tgltrans, 
+TO_CHAR(count(*),'999g999g999g999') LEMBAR, 
+TO_CHAR(sum(rptag),'999g999g999g999') TOTAL_TAGIHAN from usrS2JB.transaksi_nontaglis
+where tgltrans between  :tg1 and :tg2
+and suspect='0'
+group by substr(unitup,1,2), tgltrans
+
+UNION ALL
+
+select 'L',substr(unitup,1,2) DIST, 
+'TRANSAKSI_NONTAGLIS_BABEL' STATUS, 
+tgltrans, 
+TO_CHAR(count(*),'999g999g999g999') LEMBAR, 
+TO_CHAR(sum(rptag),'999g999g999g999') TOTAL_TAGIHAN from usrbabel.transaksi_nontaglis
+where tgltrans between  :tg1 and :tg2
+and suspect='0'
+group by substr(unitup,1,2), tgltrans
+
+order by 1,3,4

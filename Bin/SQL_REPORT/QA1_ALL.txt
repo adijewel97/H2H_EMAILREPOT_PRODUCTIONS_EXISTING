@@ -1,0 +1,513 @@
+SELECT *
+  FROM (SELECT   'A' urut, SUBSTR (unitup, 1, 2) dist, kdgerak,
+                 DECODE (suspect,
+                         0, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         3, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         4, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         2, 'QAS_' || SUBSTR (userdist, 4, LENGTH (userdist))
+                        ) status,
+                 tgltrans, TO_CHAR (COUNT (*), '999g999g999g999') lembar,
+                 TO_CHAR (SUM (rptag + rpbk),
+                          '999g999g999g999') total_tagihan
+            FROM usrjateng.h2h a, master_distribusi b
+           WHERE tgltrans BETWEEN :tg1 AND :tg2
+             AND suspect IN (0, 2, 4, 3)
+             AND b.kd_dist = SUBSTR (unitup, 1, 2)
+        GROUP BY SUBSTR (unitup, 1, 2),
+                 tgltrans,
+                 kdgerak,
+                 DECODE (suspect,
+                         0, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         3, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         4, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         2, 'QAS_' || SUBSTR (userdist, 4, LENGTH (userdist))
+                        )
+        UNION ALL
+        SELECT   'A' urut, SUBSTR (unitup, 1, 2) dist, kdgerak,
+                 DECODE (suspect,
+                         0, 'QAK_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         4, 'QAB_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         3, 'QAB_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         2, 'QAK_' || SUBSTR (userdist, 4, LENGTH (userdist))
+                        ) status,
+                 tgltrans, TO_CHAR (COUNT (*), '999g999g999g999') lembar,
+                 TO_CHAR (SUM (rptag + rpbk),
+                          '999g999g999g999') total_tagihan
+            FROM usrjateng.h2h a, master_distribusi b
+           WHERE tgltrans BETWEEN :tg1 AND :tg2
+             AND suspect IN (0, 2, 4, 3)
+             AND b.kd_dist = SUBSTR (unitup, 1, 2)
+        GROUP BY SUBSTR (unitup, 1, 2),
+                 tgltrans,
+                 kdgerak,
+                 DECODE (suspect,
+                         0, 'QAK_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         4, 'QAB_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         3, 'QAB_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         2, 'QAK_' || SUBSTR (userdist, 4, LENGTH (userdist))
+                        ))
+
+UNION ALL
+
+SELECT *
+  FROM (SELECT   'B' urut, SUBSTR (unitup, 1, 2) dist, kdgerak,
+                 DECODE (suspect,
+                         0, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         3, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         4, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         2, 'QAS_' || SUBSTR (userdist, 4, LENGTH (userdist))
+                        ) status,
+                 tgltrans, TO_CHAR (COUNT (*), '999g999g999g999') lembar,
+                 TO_CHAR (SUM (rptag + rpbk),
+                          '999g999g999g999') total_tagihan
+            FROM usrbali.h2h a, master_distribusi b
+           WHERE tgltrans BETWEEN :tg1 AND :tg2
+             AND suspect IN (0, 2, 4, 3)
+             AND b.kd_dist = SUBSTR (unitup, 1, 2)
+        GROUP BY SUBSTR (unitup, 1, 2),
+                 tgltrans,
+                 kdgerak,
+                 DECODE (suspect,
+                         0, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         3, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         4, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         2, 'QAS_' || SUBSTR (userdist, 4, LENGTH (userdist))
+                        )
+        UNION ALL
+        SELECT   'B' urut, SUBSTR (unitup, 1, 2) dist, kdgerak,
+                 DECODE (suspect,
+                         0, 'QAK_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         4, 'QAB_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         3, 'QAB_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         2, 'QAK_' || SUBSTR (userdist, 4, LENGTH (userdist))
+                        ) status,
+                 tgltrans, TO_CHAR (COUNT (*), '999g999g999g999') lembar,
+                 TO_CHAR (SUM (rptag + rpbk),
+                          '999g999g999g999') total_tagihan
+            FROM usrbali.h2h a, master_distribusi b
+           WHERE tgltrans BETWEEN :tg1 AND :tg2
+             AND suspect IN (0, 2, 4, 3)
+             AND b.kd_dist = SUBSTR (unitup, 1, 2)
+        GROUP BY SUBSTR (unitup, 1, 2),
+                 tgltrans,
+                 kdgerak,
+                 DECODE (suspect,
+                         0, 'QAK_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         4, 'QAB_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         3, 'QAB_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         2, 'QAK_' || SUBSTR (userdist, 4, LENGTH (userdist))
+                        ))
+
+union all
+
+SELECT *
+  FROM (SELECT   'C' urut, SUBSTR (unitup, 1, 2) dist, kdgerak,
+                 DECODE (suspect,
+                         0, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         3, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         4, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         2, 'QAS_' || SUBSTR (userdist, 4, LENGTH (userdist))
+                        ) status,
+                 tgltrans, TO_CHAR (COUNT (*), '999g999g999g999') lembar,
+                 TO_CHAR (SUM (rptag + rpbk),
+                          '999g999g999g999') total_tagihan
+            FROM usrjabar.h2h a, master_distribusi b
+           WHERE tgltrans BETWEEN :tg1 AND :tg2
+             AND suspect IN (0, 2, 4, 3)
+             AND b.kd_dist = SUBSTR (unitup, 1, 2)
+        GROUP BY SUBSTR (unitup, 1, 2),
+                 tgltrans,
+                 kdgerak,
+                 DECODE (suspect,
+                         0, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         3, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         4, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         2, 'QAS_' || SUBSTR (userdist, 4, LENGTH (userdist))
+                        )
+        UNION ALL
+        SELECT   'C' urut, SUBSTR (unitup, 1, 2) dist, kdgerak,
+                 DECODE (suspect,
+                         0, 'QAK_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         4, 'QAB_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         3, 'QAB_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         2, 'QAK_' || SUBSTR (userdist, 4, LENGTH (userdist))
+                        ) status,
+                 tgltrans, TO_CHAR (COUNT (*), '999g999g999g999') lembar,
+                 TO_CHAR (SUM (rptag + rpbk),
+                          '999g999g999g999') total_tagihan
+            FROM usrjabar.h2h a, master_distribusi b
+           WHERE tgltrans BETWEEN :tg1 AND :tg2
+             AND suspect IN (0, 2, 4, 3)
+             AND b.kd_dist = SUBSTR (unitup, 1, 2)
+        GROUP BY SUBSTR (unitup, 1, 2),
+                 tgltrans,
+                 kdgerak,
+                 DECODE (suspect,
+                         0, 'QAK_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         4, 'QAB_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         3, 'QAB_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         2, 'QAK_' || SUBSTR (userdist, 4, LENGTH (userdist))
+                        ))
+
+union all
+
+SELECT *
+  FROM (SELECT   'D' urut, SUBSTR (unitup, 1, 2) dist, kdgerak,
+                 DECODE (suspect,
+                         0, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         3, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         4, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         2, 'QAS_' || SUBSTR (userdist, 4, LENGTH (userdist))
+                        ) status,
+                 tgltrans, TO_CHAR (COUNT (*), '999g999g999g999') lembar,
+                 TO_CHAR (SUM (rptag + rpbk),
+                          '999g999g999g999') total_tagihan
+            FROM usrdki.h2h a, master_distribusi b
+           WHERE tgltrans BETWEEN :tg1 AND :tg2
+             AND suspect IN (0, 2, 4, 3)
+             AND b.kd_dist = SUBSTR (unitup, 1, 2)
+        GROUP BY SUBSTR (unitup, 1, 2),
+                 tgltrans,
+                 kdgerak,
+                 DECODE (suspect,
+                         0, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         3, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         4, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         2, 'QAS_' || SUBSTR (userdist, 4, LENGTH (userdist))
+                        )
+        UNION ALL
+        SELECT   'D' urut, SUBSTR (unitup, 1, 2) dist, kdgerak,
+                 DECODE (suspect,
+                         0, 'QAK_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         4, 'QAB_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         3, 'QAB_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         2, 'QAK_' || SUBSTR (userdist, 4, LENGTH (userdist))
+                        ) status,
+                 tgltrans, TO_CHAR (COUNT (*), '999g999g999g999') lembar,
+                 TO_CHAR (SUM (rptag + rpbk),
+                          '999g999g999g999') total_tagihan
+            FROM usrdki.h2h a, master_distribusi b
+           WHERE tgltrans BETWEEN :tg1 AND :tg2
+             AND suspect IN (0, 2, 4, 3)
+             AND b.kd_dist = SUBSTR (unitup, 1, 2)
+        GROUP BY SUBSTR (unitup, 1, 2),
+                 tgltrans,
+                 kdgerak,
+                 DECODE (suspect,
+                         0, 'QAK_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         4, 'QAB_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         3, 'QAB_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         2, 'QAK_' || SUBSTR (userdist, 4, LENGTH (userdist))
+                        ))
+
+union all
+
+SELECT *
+  FROM (SELECT   'E' urut, SUBSTR (unitup, 1, 2) dist, kdgerak,
+                 DECODE (suspect,
+                         0, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         3, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         4, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         2, 'QAS_' || SUBSTR (userdist, 4, LENGTH (userdist))
+                        ) status,
+                 tgltrans, TO_CHAR (COUNT (*), '999g999g999g999') lembar,
+                 TO_CHAR (SUM (rptag + rpbk),
+                          '999g999g999g999') total_tagihan
+            FROM usrjatim.h2h a, master_distribusi b
+           WHERE tgltrans BETWEEN :tg1 AND :tg2
+             AND suspect IN (0, 2, 4, 3)
+             AND b.kd_dist = SUBSTR (unitup, 1, 2)
+        GROUP BY SUBSTR (unitup, 1, 2),
+                 tgltrans,
+                 kdgerak,
+                 DECODE (suspect,
+                         0, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         3, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         4, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         2, 'QAS_' || SUBSTR (userdist, 4, LENGTH (userdist))
+                        )
+        UNION ALL
+        SELECT   'E' urut, SUBSTR (unitup, 1, 2) dist, kdgerak,
+                 DECODE (suspect,
+                         0, 'QAK_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         4, 'QAB_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         3, 'QAB_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         2, 'QAK_' || SUBSTR (userdist, 4, LENGTH (userdist))
+                        ) status,
+                 tgltrans, TO_CHAR (COUNT (*), '999g999g999g999') lembar,
+                 TO_CHAR (SUM (rptag + rpbk),
+                          '999g999g999g999') total_tagihan
+            FROM usrjatim.h2h a, master_distribusi b
+           WHERE tgltrans BETWEEN :tg1 AND :tg2
+             AND suspect IN (0, 2, 4, 3)
+             AND b.kd_dist = SUBSTR (unitup, 1, 2)
+        GROUP BY SUBSTR (unitup, 1, 2),
+                 tgltrans,
+                 kdgerak,
+                 DECODE (suspect,
+                         0, 'QAK_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         4, 'QAB_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         3, 'QAB_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         2, 'QAK_' || SUBSTR (userdist, 4, LENGTH (userdist))
+                        ))
+
+
+union all
+
+SELECT *
+  FROM (SELECT   'F' urut, SUBSTR (unitup, 1, 2) dist, kdgerak,
+                 DECODE (suspect,
+                         0, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         3, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         4, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         2, 'QAS_' || SUBSTR (userdist, 4, LENGTH (userdist))
+                        ) status,
+                 tgltrans, TO_CHAR (COUNT (*), '999g999g999g999') lembar,
+                 TO_CHAR (SUM (rptag + rpbk),
+                          '999g999g999g999') total_tagihan
+            FROM usrsumut.h2h a, master_distribusi b
+           WHERE tgltrans BETWEEN :tg1 AND :tg2
+             AND suspect IN (0, 2, 4, 3)
+             AND b.kd_dist = SUBSTR (unitup, 1, 2)
+        GROUP BY SUBSTR (unitup, 1, 2),
+                 tgltrans,
+                 kdgerak,
+                 DECODE (suspect,
+                         0, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         3, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         4, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         2, 'QAS_' || SUBSTR (userdist, 4, LENGTH (userdist))
+                        )
+        UNION ALL
+        SELECT   'F' urut, SUBSTR (unitup, 1, 2) dist, kdgerak,
+                 DECODE (suspect,
+                         0, 'QAK_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         4, 'QAB_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         3, 'QAB_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         2, 'QAK_' || SUBSTR (userdist, 4, LENGTH (userdist))
+                        ) status,
+                 tgltrans, TO_CHAR (COUNT (*), '999g999g999g999') lembar,
+                 TO_CHAR (SUM (rptag + rpbk),
+                          '999g999g999g999') total_tagihan
+            FROM usrsumut.h2h a, master_distribusi b
+           WHERE tgltrans BETWEEN :tg1 AND :tg2
+             AND suspect IN (0, 2, 4, 3)
+             AND b.kd_dist = SUBSTR (unitup, 1, 2)
+        GROUP BY SUBSTR (unitup, 1, 2),
+                 tgltrans,
+                 kdgerak,
+                 DECODE (suspect,
+                         0, 'QAK_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         4, 'QAB_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         3, 'QAB_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         2, 'QAK_' || SUBSTR (userdist, 4, LENGTH (userdist))
+                        ))
+
+union all
+
+SELECT *
+  FROM (SELECT   'G' urut, SUBSTR (unitup, 1, 2) dist, kdgerak,
+                 DECODE (suspect,
+                         0, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         3, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         4, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         2, 'QAS_' || SUBSTR (userdist, 4, LENGTH (userdist))
+                        ) status,
+                 tgltrans, TO_CHAR (COUNT (*), '999g999g999g999') lembar,
+                 TO_CHAR (SUM (rptag + rpbk),
+                          '999g999g999g999') total_tagihan
+            FROM usrlampung.h2h a, master_distribusi b
+           WHERE tgltrans BETWEEN :tg1 AND :tg2
+             AND suspect IN (0, 2, 4, 3)
+             AND b.kd_dist = SUBSTR (unitup, 1, 2)
+        GROUP BY SUBSTR (unitup, 1, 2),
+                 tgltrans,
+                 kdgerak,
+                 DECODE (suspect,
+                         0, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         3, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         4, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         2, 'QAS_' || SUBSTR (userdist, 4, LENGTH (userdist))
+                        )
+        UNION ALL
+        SELECT   'G' urut, SUBSTR (unitup, 1, 2) dist, kdgerak,
+                 DECODE (suspect,
+                         0, 'QAK_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         4, 'QAB_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         3, 'QAB_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         2, 'QAK_' || SUBSTR (userdist, 4, LENGTH (userdist))
+                        ) status,
+                 tgltrans, TO_CHAR (COUNT (*), '999g999g999g999') lembar,
+                 TO_CHAR (SUM (rptag + rpbk),
+                          '999g999g999g999') total_tagihan
+            FROM usrlampung.h2h a, master_distribusi b
+           WHERE tgltrans BETWEEN :tg1 AND :tg2
+             AND suspect IN (0, 2, 4, 3)
+             AND b.kd_dist = SUBSTR (unitup, 1, 2)
+        GROUP BY SUBSTR (unitup, 1, 2),
+                 tgltrans,
+                 kdgerak,
+                 DECODE (suspect,
+                         0, 'QAK_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         4, 'QAB_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         3, 'QAB_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         2, 'QAK_' || SUBSTR (userdist, 4, LENGTH (userdist))
+                        ))
+
+
+union all
+
+SELECT *
+  FROM (SELECT   'H' urut, SUBSTR (unitup, 1, 2) dist, kdgerak,
+                 DECODE (suspect,
+                         0, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         3, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         4, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         2, 'QAS_' || SUBSTR (userdist, 4, LENGTH (userdist))
+                        ) status,
+                 tgltrans, TO_CHAR (COUNT (*), '999g999g999g999') lembar,
+                 TO_CHAR (SUM (rptag + rpbk),
+                          '999g999g999g999') total_tagihan
+            FROM usrsulut.h2h a, master_distribusi b
+           WHERE tgltrans BETWEEN :tg1 AND :tg2
+             AND suspect IN (0, 2, 4, 3)
+             AND b.kd_dist = SUBSTR (unitup, 1, 2)
+        GROUP BY SUBSTR (unitup, 1, 2),
+                 tgltrans,
+                 kdgerak,
+                 DECODE (suspect,
+                         0, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         3, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         4, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         2, 'QAS_' || SUBSTR (userdist, 4, LENGTH (userdist))
+                        )
+        UNION ALL
+        SELECT   'H' urut, SUBSTR (unitup, 1, 2) dist, kdgerak,
+                 DECODE (suspect,
+                         0, 'QAK_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         4, 'QAB_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         3, 'QAB_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         2, 'QAK_' || SUBSTR (userdist, 4, LENGTH (userdist))
+                        ) status,
+                 tgltrans, TO_CHAR (COUNT (*), '999g999g999g999') lembar,
+                 TO_CHAR (SUM (rptag + rpbk),
+                          '999g999g999g999') total_tagihan
+            FROM usrsulut.h2h a, master_distribusi b
+           WHERE tgltrans BETWEEN :tg1 AND :tg2
+             AND suspect IN (0, 2, 4, 3)
+             AND b.kd_dist = SUBSTR (unitup, 1, 2)
+        GROUP BY SUBSTR (unitup, 1, 2),
+                 tgltrans,
+                 kdgerak,
+                 DECODE (suspect,
+                         0, 'QAK_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         4, 'QAB_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         3, 'QAB_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         2, 'QAK_' || SUBSTR (userdist, 4, LENGTH (userdist))
+                        ))
+
+union all
+
+SELECT *
+  FROM (SELECT   'I' urut, SUBSTR (unitup, 1, 2) dist, kdgerak,
+                 DECODE (suspect,
+                         0, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         3, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         4, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         2, 'QAS_' || SUBSTR (userdist, 4, LENGTH (userdist))
+                        ) status,
+                 tgltrans, TO_CHAR (COUNT (*), '999g999g999g999') lembar,
+                 TO_CHAR (SUM (rptag + rpbk),
+                          '999g999g999g999') total_tagihan
+            FROM usrsumbar.h2h a, master_distribusi b
+           WHERE tgltrans BETWEEN :tg1 AND :tg2
+             AND suspect IN (0, 2, 4, 3)
+             AND b.kd_dist = SUBSTR (unitup, 1, 2)
+        GROUP BY SUBSTR (unitup, 1, 2),
+                 tgltrans,
+                 kdgerak,
+                 DECODE (suspect,
+                         0, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         3, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         4, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         2, 'QAS_' || SUBSTR (userdist, 4, LENGTH (userdist))
+                        )
+        UNION ALL
+        SELECT   'I' urut, SUBSTR (unitup, 1, 2) dist, kdgerak,
+                 DECODE (suspect,
+                         0, 'QAK_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         4, 'QAB_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         3, 'QAB_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         2, 'QAK_' || SUBSTR (userdist, 4, LENGTH (userdist))
+                        ) status,
+                 tgltrans, TO_CHAR (COUNT (*), '999g999g999g999') lembar,
+                 TO_CHAR (SUM (rptag + rpbk),
+                          '999g999g999g999') total_tagihan
+            FROM usrsumbar.h2h a, master_distribusi b
+           WHERE tgltrans BETWEEN :tg1 AND :tg2
+             AND suspect IN (0, 2, 4, 3)
+             AND b.kd_dist = SUBSTR (unitup, 1, 2)
+        GROUP BY SUBSTR (unitup, 1, 2),
+                 tgltrans,
+                 kdgerak,
+                 DECODE (suspect,
+                         0, 'QAK_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         4, 'QAB_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         3, 'QAB_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         2, 'QAK_' || SUBSTR (userdist, 4, LENGTH (userdist))
+                        ))
+
+union all
+
+SELECT *
+  FROM (SELECT   'J' urut, SUBSTR (unitup, 1, 2) dist, kdgerak,
+                 DECODE (suspect,
+                         0, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         3, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         4, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         2, 'QAS_' || SUBSTR (userdist, 4, LENGTH (userdist))
+                        ) status,
+                 tgltrans, TO_CHAR (COUNT (*), '999g999g999g999') lembar,
+                 TO_CHAR (SUM (rptag + rpbk),
+                          '999g999g999g999') total_tagihan
+            FROM usrkepri.h2h a, master_distribusi b
+           WHERE tgltrans BETWEEN :tg1 AND :tg2
+             AND suspect IN (0, 2, 4, 3)
+             AND b.kd_dist = SUBSTR (unitup, 1, 2)
+        GROUP BY SUBSTR (unitup, 1, 2),
+                 tgltrans,
+                 kdgerak,
+                 DECODE (suspect,
+                         0, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         3, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         4, 'QA1_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         2, 'QAS_' || SUBSTR (userdist, 4, LENGTH (userdist))
+                        )
+        UNION ALL
+        SELECT   'C' urut, SUBSTR (unitup, 1, 2) dist, kdgerak,
+                 DECODE (suspect,
+                         0, 'QAK_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         4, 'QAB_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         3, 'QAB_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         2, 'QAK_' || SUBSTR (userdist, 4, LENGTH (userdist))
+                        ) status,
+                 tgltrans, TO_CHAR (COUNT (*), '999g999g999g999') lembar,
+                 TO_CHAR (SUM (rptag + rpbk),
+                          '999g999g999g999') total_tagihan
+            FROM usrkepri.h2h a, master_distribusi b
+           WHERE tgltrans BETWEEN :tg1 AND :tg2
+             AND suspect IN (0, 2, 4, 3)
+             AND b.kd_dist = SUBSTR (unitup, 1, 2)
+        GROUP BY SUBSTR (unitup, 1, 2),
+                 tgltrans,
+                 kdgerak,
+                 DECODE (suspect,
+                         0, 'QAK_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         4, 'QAB_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         3, 'QAB_' || SUBSTR (userdist, 4, LENGTH (userdist)),
+                         2, 'QAK_' || SUBSTR (userdist, 4, LENGTH (userdist))
+                        ))
+
+order by 1,3,4
+
+          

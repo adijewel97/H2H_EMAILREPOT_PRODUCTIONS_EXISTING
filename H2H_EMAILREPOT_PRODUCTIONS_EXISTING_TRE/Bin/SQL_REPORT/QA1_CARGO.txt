@@ -1,0 +1,5 @@
+SELECT  
+         COUNT (*) lembar,SUM (total_tagihan + tagihan_bk) rptag,TO_CHAR (tanggal_bayar, 'yyyymmdd') tanggal
+    FROM :usr.vqarc_qa1
+   WHERE TO_CHAR (tanggal_bayar, 'yyyymmdd') BETWEEN :tg1 AND :tg2
+GROUP BY TO_CHAR (tanggal_bayar, 'yyyymmdd')

@@ -1,0 +1,22 @@
+select * from
+(
+select substr(unitup,1,2) DIST,'QA1' STATUS,tgltrans,TO_CHAR(count(*),'999g999g999') LEMBAR,TO_CHAR(sum(rptag+rpbk),'999g999g999g999') TOTAL_TAGIHAN 
+from :usr.h2h@link_svr_dbqarc
+where tgltrans between  :tg1 and :tg2
+and suspect is null
+group by substr(unitup,1,2),tgltrans
+UNION ALL
+select substr(unitup,1,2) DIST, decode(suspect,2,'QAS',4,'QAB',NULL) STATUS,tgltrans,TO_CHAR(count(*),'999g999g999g999') LEMBAR,TO_CHAR(sum(rptag+rpbk),'999g999g999g999') TOTAL_TAGIHAN 
+from :usr.h2h
+where tgltrans between  :tg1 and :tg2
+and suspect in (0,2,4)
+group by substr(unitup,1,2),tgltrans,decode(suspect,2,'QAS',4,'QAB',NULL)
+UNION ALL
+select substr(unitup,1,2) DIST, decode(suspect ,0,'QAK',2,'QAK',4,'QAK') STATUS,tgltrans,TO_CHAR(count(*),'999g999g999g999') LEMBAR,TO_CHAR(sum(rptag+rpbk),'999g999g999g999') TOTAL_TAGIHAN 
+from :usr.h2h
+where tgltrans between  :tg1 and :tg2
+and suspect in (0,2,4)
+group by substr(unitup,1,2),tgltrans,decode(suspect ,0,'QAK',2,'QAK',4,'QAK')
+)
+where status is not null
+order by 3,2

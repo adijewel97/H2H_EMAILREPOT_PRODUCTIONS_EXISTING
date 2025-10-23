@@ -1,0 +1,13 @@
+select substr(unitup,1,2) DIST, decode(suspect,0,'QA1',3,'QA1',4,'QA1',2,'QAS') STATUS,tgltrans,TO_CHAR(count(*),'999g999g999g999') LEMBAR,TO_CHAR(sum(rptag+rpbk),'999g999g999g999') TOTAL_TAGIHAN 
+from :usr.h2h
+where tgltrans between  :tg1 and :tg2
+and suspect in (0,2,4,3)
+group by substr(unitup,1,2),tgltrans,decode(suspect,0,'QA1',3,'QA1',4,'QA1',2,'QAS')
+UNION
+select substr(unitup,1,2) DIST, decode(suspect,0,'QAK',4,'QAB',3,'QAB',2,'QAK') STATUS,tgltrans,TO_CHAR(count(*),'999g999g999g999') LEMBAR,TO_CHAR(sum(rptag+rpbk),'999g999g999g999') TOTAL_TAGIHAN 
+from :usr.h2h
+where tgltrans between  :tg1 and :tg2
+and suspect in (0,2,4,3)
+group by substr(unitup,1,2),tgltrans,decode(suspect,0,'QAK',4,'QAB',3,'QAB',2,'QAK')
+
+order by 3,2
